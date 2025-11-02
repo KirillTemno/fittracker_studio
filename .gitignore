@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+*/node_modules/
+
+# env
+.env
+*.env
+*.env.local
+
+# build outputs
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+frontend/.turbo/
+
+# hardhat outputs
+contracts/artifacts/
+contracts/cache/
+
+# system files
+.DS_Store
