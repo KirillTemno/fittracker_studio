@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 218 27% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 218 27% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 27% 18%;
+    --primary: 167 72% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 329 84% 66%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 214 32% 94%;
+    --muted-foreground: 224 21% 35%;
+    --accent: 40 97% 65%;
+    --accent-foreground: 24 90% 22%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 30% 90%;
+    --input: 210 30% 90%;
+    --ring: 167 72% 45%;
+    --radius: 1.25rem;
+  }
+
+  .dark {
+    --background: 223 30% 10%;
+    --foreground: 0 0% 100%;
+    --card: 223 30% 12%;
+    --card-foreground: 0 0% 100%;
+    --popover: 223 30% 12%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 167 72% 55%;
+    --primary-foreground: 223 30% 10%;
+    --secondary: 329 70% 65%;
+    --secondary-foreground: 223 30% 10%;
+    --muted: 222 24% 18%;
+    --muted-foreground: 0 0% 80%;
+    --accent: 40 95% 60%;
+    --accent-foreground: 223 30% 12%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 24% 22%;
+    --input: 222 24% 22%;
+    --ring: 167 72% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-image:
+      radial-gradient(60% 60% at 10% 10%, rgba(108, 99, 255, 0.16), transparent),
+      radial-gradient(50% 50% at 80% 0%, rgba(255, 183, 197, 0.18), transparent),
+      radial-gradient(40% 40% at 90% 80%, rgba(0, 186, 168, 0.15), transparent);
+    background-color: #f7f9ff;
+  }
+}
+
+/* 线性条纹背景用于标题区域 */
+.pastel-header {
+  background-image: linear-gradient(120deg, rgba(255, 255, 255, 0.9), rgba(247, 250, 255, 0.7));
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(118, 142, 255, 0.15);
+}
+
+/* 彩色柔光卡片 */
+.card-glow {
+  box-shadow: 0 25px 45px rgba(36, 53, 142, 0.08);
+  border: 1px solid rgba(116, 140, 255, 0.08);
+}
+
+/* 动态渐变按钮 */
+.button-gradient {
+  background-image: linear-gradient(135deg, #00bfa6 0%, #66d8ff 50%, #ff82a8 100%);
+  color: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.button-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 28px rgba(102, 216, 255, 0.25);
+}
+
+/* 模块标题标识 */
+.section-label {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.section-label::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 0;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ffbf6b, #ff6b95);
+  box-shadow: 0 8px 18px rgba(255, 123, 123, 0.25);
+}
+
+
